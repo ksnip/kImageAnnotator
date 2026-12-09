@@ -19,6 +19,20 @@
 
 #include "AnnotationAreaTest.h"
 
+#include <QGraphicsPixmapItem>
+#include <QPainter>
+
+static QGraphicsPixmapItem *backgroundPixmapItem(QGraphicsScene *scene)
+{
+	for (auto item : scene->items()) {
+		auto pixmapItem = dynamic_cast<QGraphicsPixmapItem *>(item);
+		if (pixmapItem != nullptr) {
+			return pixmapItem;
+		}
+	}
+	return nullptr;
+}
+
 void AnnotationAreaTest::ExportAsImage_Should_ExportImage_When_ImageSet()
 {
 	QPixmap pixmap(QSize(400, 400));
@@ -143,6 +157,79 @@ void AnnotationAreaTest::CanvasRect_Should_ReturnUserDefinedRect_When_CanvasRect
 	auto canvasRect = annotationArea.canvasRect();
 
 	QCOMPARE(canvasRect, userDefinedCanvasRect);
+}
+
+void AnnotationAreaTest::Crop_Should_CropPixmapAtDevicePixelPosition_When_PixmapHasDevicePixelRatio()
+{
+	auto pixmapRatio = 2.0;
+	QImage image(400, 400, QImage::Format_ARGB32);
+	image.fill(QColor(Qt::white));
+	{
+		QPainter painter(&image);
+		painter.fillRect(QRect(0, 200, 200, 200), QColor(Qt::blue));
+	}
+	image.setDevicePixelRatio(pixmapRatio);
+	auto pixmap = QPixmap::fromImage(image);
+	MockDefaultParameters parameters;
+	auto scalerMock = new MockDevicePixelRatioScaler();
+	auto itemClipboard = new AnnotationItemClipboard;
+	AnnotationArea annotationArea(&parameters.config, &parameters.settingsProvider, scalerMock, &parameters.zoomValueProvider, itemClipboard, nullptr);
+	annotationArea.loadImage(pixmap);
+
+	annotationArea.crop(QRectF(0, 100, 100, 100));
+
+	auto backgroundImage = backgroundPixmapItem(&annotationArea);
+	QVERIFY(backgroundImage != nullptr);
+	QCOMPARE(backgroundImage->pixmap().devicePixelRatio(), pixmapRatio);
+	QCOMPARE(backgroundImage->pixmap().toImage().pixelColor(100, 100), QColor(Qt::blue));
+	QCOMPARE(annotationArea.sceneRect().size(), QSize(100, 100));
+}
+
+void AnnotationAreaTest::Crop_Should_NotScaleCropRect_When_PixmapHasNoDevicePixelRatio()
+{
+	QPixmap pixmap(QSize(400, 400));
+	pixmap.fill(QColor(Qt::green));
+	MockDefaultParameters parameters;
+	auto scalerMock = new MockDevicePixelRatioScaler();
+	scalerMock->setScaleFactor(2.0);
+	auto itemClipboard = new AnnotationItemClipboard;
+	AnnotationArea annotationArea(&parameters.config, &parameters.settingsProvider, scalerMock, &parameters.zoomValueProvider, itemClipboard, nullptr);
+	annotationArea.loadImage(pixmap);
+
+	annotationArea.crop(QRectF(50, 50, 100, 100));
+
+	auto backgroundImage = backgroundPixmapItem(&annotationArea);
+	QVERIFY(backgroundImage != nullptr);
+	QCOMPARE(backgroundImage->pixmap().size(), QSize(100, 100));
+	QCOMPARE(annotationArea.sceneRect().size(), QSize(100, 100));
+}
+
+void AnnotationAreaTest::Cut_Should_CutPixmapAtDevicePixelPosition_When_PixmapHasDevicePixelRatio()
+{
+	auto pixmapRatio = 2.0;
+	QImage image(400, 400, QImage::Format_ARGB32);
+	image.fill(QColor(Qt::white));
+	{
+		QPainter painter(&image);
+		painter.fillRect(QRect(100, 0, 100, 400), QColor(Qt::red));
+	}
+	image.setDevicePixelRatio(pixmapRatio);
+	auto pixmap = QPixmap::fromImage(image);
+	MockDefaultParameters parameters;
+	auto scalerMock = new MockDevicePixelRatioScaler();
+	auto itemClipboard = new AnnotationItemClipboard;
+	AnnotationArea annotationArea(&parameters.config, &parameters.settingsProvider, scalerMock, &parameters.zoomValueProvider, itemClipboard, nullptr);
+	annotationArea.loadImage(pixmap);
+
+	annotationArea.cut(QRectF(50, 0, 50, 200));
+
+	auto backgroundImage = backgroundPixmapItem(&annotationArea);
+	QVERIFY(backgroundImage != nullptr);
+	QCOMPARE(backgroundImage->pixmap().size(), QSize(300, 400));
+	QCOMPARE(backgroundImage->pixmap().devicePixelRatio(), pixmapRatio);
+	QCOMPARE(backgroundImage->pixmap().toImage().pixelColor(50, 200), QColor(Qt::white));
+	QCOMPARE(backgroundImage->pixmap().toImage().pixelColor(250, 200), QColor(Qt::white));
+	QCOMPARE(annotationArea.sceneRect().size(), QSize(150, 200));
 }
 
 TEST_MAIN(AnnotationAreaTest);

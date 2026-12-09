@@ -47,6 +47,9 @@ private slots:
 	void RemoveAnnotationItem_Should_RemoveAnnotationItemFromScene();
 	void CanvasRect_Should_ReturnRectUnionOfAllItems_When_NoCanvasRectSet();
 	void CanvasRect_Should_ReturnUserDefinedRect_When_CanvasRectSet();
+	void Crop_Should_CropPixmapAtDevicePixelPosition_When_PixmapHasDevicePixelRatio();
+	void Crop_Should_NotScaleCropRect_When_PixmapHasNoDevicePixelRatio();
+	void Cut_Should_CutPixmapAtDevicePixelPosition_When_PixmapHasDevicePixelRatio();
 };
 
 #endif // KIMAGEANNOTATOR_ANNOTATIONAREATEST_H

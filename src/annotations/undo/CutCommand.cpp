@@ -26,7 +26,7 @@ CutCommand::CutCommand(QGraphicsPixmapItem *backgroundImage, const QRectF &cutOu
 	mBackgroundImage(backgroundImage),
 	mOriginalImage(backgroundImage->pixmap())
 {
-	auto imageRect = backgroundImage->boundingRect();
+	auto imageRect = QRectF(QPoint(0, 0), mOriginalImage.size());
 	if(isVerticalCut(cutOutRect, imageRect)) {
 		createCutImage(imageRect, cutOutRect.bottomLeft(), cutOutRect.topRight(), cutOutRect.topLeft());
 	} else {
@@ -61,6 +61,7 @@ void CutCommand::createCutImage(const QRectF &imageRect, const QPointF &bottomRi
 	rect2.moveTopLeft(connectionPoint);
 
 	mCutImage = QPixmap(rect1.united(rect2).size().toSize());
+	mCutImage.setDevicePixelRatio(mOriginalImage.devicePixelRatio());
 	QPainter painter(&mCutImage);
 	painter.drawPixmap(rect1.topLeft(), image1);
 	painter.drawPixmap(rect2.topLeft(), image2);
