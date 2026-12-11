@@ -154,7 +154,7 @@ void AnnotationArea::removeAnnotationItem(AbstractAnnotationItem *item)
 
 void AnnotationArea::crop(const QRectF &rect)
 {
-	auto scaledRect = mDevicePixelRatioScaler->scale(rect);
+	auto scaledRect = backgroundPixmapDeviceRect(rect);
 	mUndoStack->push(new CropCommand(mBackgroundImage.data(), scaledRect, this));
 
 	emit imageChanged();
@@ -257,9 +257,15 @@ QRectF AnnotationArea::backgroundImageRect() const
 	return mBackgroundImage->boundingRect();
 }
 
+QRectF AnnotationArea::backgroundPixmapDeviceRect(const QRectF &sceneRect) const
+{
+	auto factor = mBackgroundImage->pixmap().devicePixelRatio();
+	return {sceneRect.left() * factor, sceneRect.top() * factor, sceneRect.width() * factor, sceneRect.height() * factor};
+}
+
 void AnnotationArea::cut(const QRectF &rect)
 {
-	auto scaledRect = mDevicePixelRatioScaler->scale(rect);
+	auto scaledRect = backgroundPixmapDeviceRect(rect);
 	mUndoStack->push(new CutCommand(mBackgroundImage.data(), scaledRect, this));
 
 	emit imageChanged();

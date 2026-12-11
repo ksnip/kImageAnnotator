@@ -131,6 +131,7 @@ private:
 	void resetAnnotationArea();
 	void removeAllItems();
 	void replaceBackgroundImage(const QPixmap &image);
+	QRectF backgroundPixmapDeviceRect(const QRectF &sceneRect) const;
 	void finishDrawingItem(const QPointF &pos);
 	QRectF annotationItemsBoundingRect() const;
 
