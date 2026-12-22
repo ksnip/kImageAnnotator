@@ -45,6 +45,7 @@ private slots:
 	void TestNumberSeedChanged_Should_TriggerUpdateOfAllNumber_When_UpdateAllNumbersModeSelected();
 	void TestNumberSeedChanged_Should_NotTriggerUpdateOfAllNumber_When_UpdateOnlyNewNumbersModeSelected();
 	void TestNumberSeedChanged_Should_AffectOnlyNewItems_When_UpdateOnlyNewNumbersModeSelected();
+	void TestAddItem_Should_KeepSizeOfResizedNumbers_When_UpdateAllNumbersModeSelected();
 };
 
 #endif // KIMAGEANNOTATOR_NUMBERMANAGERTEST_H

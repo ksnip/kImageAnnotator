@@ -176,4 +176,23 @@ void NumberManagerTest::TestNumberSeedChanged_Should_AffectOnlyNewItems_When_Upd
 	QCOMPARE(item3.number(), 5);
 }
 
+void NumberManagerTest::TestAddItem_Should_KeepSizeOfResizedNumbers_When_UpdateAllNumbersModeSelected()
+{
+	auto properties1 = TextPropertiesPtr(new AnnotationTextProperties(2, Qt::red));
+	auto properties2 = TextPropertiesPtr(new AnnotationTextProperties(2, Qt::red));
+	AnnotationNumber item1(QPointF(0, 0), properties1);
+	AnnotationNumber item2(QPointF(0, 0), properties2);
+	NumberManager numberManager;
+	numberManager.setNumberUpdateMode(NumberUpdateMode::UpdateAllNumbers);
+	numberManager.addItem(&item1);
+	item1.setPointAt(item1.rect().bottomRight() + QPointF(30, 30), 4, false);
+	auto resizedRect = item1.rect();
+
+	numberManager.addItem(&item2);
+
+	QCOMPARE(item1.number(), 1);
+	QCOMPARE(item2.number(), 2);
+	QCOMPARE(item1.rect(), resizedRect);
+}
+
 TEST_MAIN(NumberManagerTest);

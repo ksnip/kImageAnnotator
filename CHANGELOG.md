@@ -1,5 +1,8 @@
 # Change log
 
+## Release 0.7.3
+* Fixed: Numbers still refresh their size. ([#278](https://github.com/ksnip/kImageAnnotator/issues/278))
+
 ## Release 0.7.2
 * Fixed: KeyInputHelperTest failed with QT_QPA_PLATFORM=offscreen. ([#335](https://github.com/ksnip/kImageAnnotator/issues/335))
 * Fixed: Fix result images being rescaled on HDPI monitors. ([#342](https://github.com/ksnip/kImageAnnotator/issues/342))
