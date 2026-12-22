@@ -77,7 +77,7 @@ void AnnotationNumber::paint(QPainter *painter, const QStyleOptionGraphicsItem *
 
 	painter->setFont(textProperties()->font());
 	painter->setPen(properties()->textColor());
-	painter->drawText(boundingRect(), Qt::AlignCenter, numberString());
+	painter->drawText(*mRect, Qt::AlignCenter, numberString());
 }
 
 void AnnotationNumber::updateRect()

@@ -59,7 +59,7 @@ void CropCommandTest::TestRedo_Should_MoveItemToNewPosition()
 
 	// assert
 	QCOMPARE(item->position(), QPointF(50, 50));
-	QCOMPARE(item->boundingRect().size(), rect.size());
+	QCOMPARE(item->rect().size(), rect.size());
 }
 
 void CropCommandTest::TestUndo_Should_RestoreOriginalImageAndSceneSize()
@@ -104,7 +104,7 @@ void CropCommandTest::TestUndo_Should_MoveItemBackToPreviousPosition()
 
 	// assert
 	QCOMPARE(item->position(), rect.topLeft());
-	QCOMPARE(item->boundingRect().size(), rect.size());
+	QCOMPARE(item->rect().size(), rect.size());
 }
 
 TEST_MAIN(CropCommandTest);

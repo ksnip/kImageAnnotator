@@ -25,13 +25,16 @@
 #include "tests/utils/TestRunner.h"
 #include "src/annotations/core/AnnotationArea.h"
 #include "src/annotations/items/AnnotationLine.h"
+#include "src/annotations/items/AnnotationRect.h"
 #include "src/annotations/modifiers/resizeHandles/ResizeHandle.h"
 #include "tests/mocks/MockDefaultParameters.h"
 
 using kImageAnnotator::AnnotationArea;
 using kImageAnnotator::AnnotationLine;
+using kImageAnnotator::AnnotationRect;
 using kImageAnnotator::AnnotationProperties;
 using kImageAnnotator::Config;
+using kImageAnnotator::FillModes;
 using kImageAnnotator::PropertiesPtr;
 using kImageAnnotator::ResizeHandle;
 using kImageAnnotator::AnnotationItemClipboard;
@@ -43,6 +46,8 @@ private slots:
 	void ExportAsImage_Should_ExportImage_When_ImageSet();
 	void ExportAsImage_Should_ExportEmptyImage_When_NoImageSet();
 	void ExportAsImage_Should_ExportUnscaledImage_When_ScalingEnabled();
+	void ExportAsImage_Should_DrawAllSidesOfRectWithSameWidth_When_RectHasNoFill_data();
+	void ExportAsImage_Should_DrawAllSidesOfRectWithSameWidth_When_RectHasNoFill();
 	void AddAnnotationItem_Should_AddAnnotationItemToScene();
 	void RemoveAnnotationItem_Should_RemoveAnnotationItemFromScene();
 	void CanvasRect_Should_ReturnRectUnionOfAllItems_When_NoCanvasRectSet();

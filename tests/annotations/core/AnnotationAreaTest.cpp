@@ -33,6 +33,28 @@ static QGraphicsPixmapItem *backgroundPixmapItem(QGraphicsScene *scene)
 	return nullptr;
 }
 
+static int coloredPixelsInRow(const QImage &image, int y, int fromX, int toX)
+{
+	auto count = 0;
+	for (auto x = fromX; x < toX; x++) {
+		if (image.pixelColor(x, y) != QColor(Qt::white)) {
+			count++;
+		}
+	}
+	return count;
+}
+
+static int coloredPixelsInColumn(const QImage &image, int x, int fromY, int toY)
+{
+	auto count = 0;
+	for (auto y = fromY; y < toY; y++) {
+		if (image.pixelColor(x, y) != QColor(Qt::white)) {
+			count++;
+		}
+	}
+	return count;
+}
+
 void AnnotationAreaTest::ExportAsImage_Should_ExportImage_When_ImageSet()
 {
 	QPixmap pixmap(QSize(400, 400));
@@ -76,6 +98,43 @@ void AnnotationAreaTest::ExportAsImage_Should_ExportUnscaledImage_When_ScalingEn
 	auto resultImage = annotationArea.image();
 
 	QCOMPARE(resultImage, pixmap.toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied));
+}
+
+void AnnotationAreaTest::ExportAsImage_Should_DrawAllSidesOfRectWithSameWidth_When_RectHasNoFill_data()
+{
+	QTest::addColumn<int>("width");
+
+	QTest::newRow("width 1") << 1;
+	QTest::newRow("width 2") << 2;
+	QTest::newRow("width 3") << 3;
+	QTest::newRow("width 4") << 4;
+	QTest::newRow("width 5") << 5;
+}
+
+void AnnotationAreaTest::ExportAsImage_Should_DrawAllSidesOfRectWithSameWidth_When_RectHasNoFill()
+{
+	QFETCH(int, width);
+	QPixmap pixmap(QSize(100, 100));
+	pixmap.fill(QColor(Qt::white));
+	MockDefaultParameters p;
+	auto scalerMock = new MockDevicePixelRatioScaler();
+	auto itemClipboard = new AnnotationItemClipboard;
+	AnnotationArea annotationArea(&p.config, &p.settingsProvider, scalerMock, &p.zoomValueProvider, itemClipboard, nullptr);
+	annotationArea.loadImage(pixmap);
+	auto properties = PropertiesPtr(new AnnotationProperties(Qt::red, width));
+	properties->setFillType(FillModes::BorderAndNoFill);
+	properties->setShadowEnabled(false);
+	auto rectItem = new AnnotationRect(QPointF(20, 20), properties);
+	rectItem->addPoint(QPointF(80, 60), false);
+	rectItem->init();
+	annotationArea.addAnnotationItem(rectItem);
+
+	auto resultImage = annotationArea.image();
+
+	QCOMPARE(coloredPixelsInRow(resultImage, 40, 0, 50), width);
+	QCOMPARE(coloredPixelsInRow(resultImage, 40, 50, 100), width);
+	QCOMPARE(coloredPixelsInColumn(resultImage, 50, 0, 40), width);
+	QCOMPARE(coloredPixelsInColumn(resultImage, 50, 40, 100), width);
 }
 
 void AnnotationAreaTest::AddAnnotationItem_Should_AddAnnotationItemToScene()
