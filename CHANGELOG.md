@@ -2,6 +2,7 @@
 
 ## Release 0.7.3
 * Fixed: Improper drawing of no fill rectangle when width == 1. ([#313](https://github.com/ksnip/kImageAnnotator/issues/313))
+* Fixed: Numbers still refresh their size. ([#278](https://github.com/ksnip/kImageAnnotator/issues/278))
 
 ## Release 0.7.2
 * Fixed: KeyInputHelperTest failed with QT_QPA_PLATFORM=offscreen. ([#335](https://github.com/ksnip/kImageAnnotator/issues/335))

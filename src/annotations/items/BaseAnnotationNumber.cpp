@@ -23,7 +23,12 @@ namespace kImageAnnotator {
 
 void BaseAnnotationNumber::setNumber(int number)
 {
-	mNumberString = QString::number(number);
+	auto numberString = QString::number(number);
+	if (numberString == mNumberString) {
+		return;
+	}
+
+	mNumberString = numberString;
 	updateRect();
 }
 
