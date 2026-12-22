@@ -1,5 +1,8 @@
 # Change log
 
+## Release 0.7.3
+* Fixed: Improper drawing of no fill rectangle when width == 1. ([#313](https://github.com/ksnip/kImageAnnotator/issues/313))
+
 ## Release 0.7.2
 * Fixed: KeyInputHelperTest failed with QT_QPA_PLATFORM=offscreen. ([#335](https://github.com/ksnip/kImageAnnotator/issues/335))
 * Fixed: Fix result images being rescaled on HDPI monitors. ([#342](https://github.com/ksnip/kImageAnnotator/issues/342))
