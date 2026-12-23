@@ -2,6 +2,7 @@
 
 ## Release 0.7.3
 * Fixed: Numbers still refresh their size. ([#278](https://github.com/ksnip/kImageAnnotator/issues/278))
+* Fixed: Horizontal and vertical lines and rect sides with odd width are cut off or invisible when item shadow is disabled.
 
 ## Release 0.7.2
 * Fixed: KeyInputHelperTest failed with QT_QPA_PLATFORM=offscreen. ([#335](https://github.com/ksnip/kImageAnnotator/issues/335))
