@@ -82,7 +82,7 @@ void ScaleCommandTest::TestRedo_Should_ScaleItemsBySameFactorAsImage()
 	scaleCommand.redo();
 
 	// assert
-	QCOMPARE(rectItem->boundingRect().size().toSize(), QSize(25, 25));
+	QCOMPARE(rectItem->rect().size().toSize(), QSize(25, 25));
 }
 
 void ScaleCommandTest::TestUndo_Should_ScaleItemsBackToOriginalSize()
@@ -101,13 +101,13 @@ void ScaleCommandTest::TestUndo_Should_ScaleItemsBackToOriginalSize()
 	annotationArea.addAnnotationItem(rectItem);
 	ScaleCommand scaleCommand(&image, newSize, &annotationArea);
 	scaleCommand.redo();
-	QCOMPARE(rectItem->boundingRect().size().toSize(), QSize(25, 25));
+	QCOMPARE(rectItem->rect().size().toSize(), QSize(25, 25));
 
 	// act
 	scaleCommand.undo();
 
 	// assert
-	QCOMPARE(rectItem->boundingRect().size().toSize(), QSize(50, 50));
+	QCOMPARE(rectItem->rect().size().toSize(), QSize(50, 50));
 }
 
 TEST_MAIN(ScaleCommandTest)

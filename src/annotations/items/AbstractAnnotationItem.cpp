@@ -51,11 +51,14 @@ AbstractAnnotationItem::~AbstractAnnotationItem()
 
 QRectF AbstractAnnotationItem::boundingRect() const
 {
-	auto width = 0;
+	auto topLeftMargin = 0;
+	auto bottomRightMargin = 0;
 	if (mShape->elementCount() > 0) {
-		width = mProperties->width() * 0.5;
+		// Items with odd width are painted shifted by half a pixel to the bottom right
+		topLeftMargin = mProperties->width() / 2;
+		bottomRightMargin = mProperties->width() - topLeftMargin;
 	}
-	return mShape->boundingRect().adjusted(-width, -width, width, width);
+	return mShape->boundingRect().adjusted(-topLeftMargin, -topLeftMargin, bottomRightMargin, bottomRightMargin);
 }
 
 QPainterPath AbstractAnnotationItem::shape() const
