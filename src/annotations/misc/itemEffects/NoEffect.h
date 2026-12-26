@@ -30,6 +30,7 @@ class NoEffect : public QGraphicsEffect
 public:
 	explicit NoEffect() = default;
 	~NoEffect() override = default;
+	QRectF boundingRectFor(const QRectF &rect) const override;
 
 protected:
 	void draw(QPainter * painter) override;

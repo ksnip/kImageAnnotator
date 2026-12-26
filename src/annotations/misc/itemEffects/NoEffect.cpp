@@ -21,6 +21,13 @@
 
 namespace kImageAnnotator {
 
+QRectF NoEffect::boundingRectFor(const QRectF &rect) const
+{
+	// Items with odd width are painted up to one pixel outside of their bounding rect,
+	// without the padding the effect would cut off that part.
+	return rect.adjusted(-1, -1, 1, 1);
+}
+
 void NoEffect::draw(QPainter *painter)
 {
 	QPoint offset;
