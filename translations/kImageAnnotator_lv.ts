@@ -138,11 +138,11 @@
     <name>kImageAnnotator::BoolPicker</name>
     <message>
         <source>Enabled</source>
-        <translation>Ieslēgts</translation>
+        <translation>Iespējots</translation>
     </message>
     <message>
         <source>Disabled</source>
-        <translation>Izslēgts</translation>
+        <translation>Atspējots</translation>
     </message>
 </context>
 <context>
@@ -296,7 +296,7 @@
     <message>
         <source>When enabled enforces the canvas
 to include the background image.</source>
-        <translation>Ja ieslēgts, audeklā vienmēr
+        <translation>Ja iespējots, audeklā vienmēr
 ir iekļauts fona attēls.</translation>
     </message>
     <message>
