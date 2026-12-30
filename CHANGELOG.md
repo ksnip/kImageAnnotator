@@ -1,6 +1,8 @@
 # Change log
 
 ## Release 0.7.3
+* New: Allow entering a value in the zoom picker. ([#348](https://github.com/ksnip/kImageAnnotator/issues/348))
+* Fixed: Fix crop and cut using the wrong device pixel ratio. ([#351](https://github.com/ksnip/kImageAnnotator/issues/351))
 * Fixed: Numbers still refresh their size. ([#278](https://github.com/ksnip/kImageAnnotator/issues/278))
 
 ## Release 0.7.2
